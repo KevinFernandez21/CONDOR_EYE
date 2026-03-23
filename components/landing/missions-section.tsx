@@ -51,7 +51,7 @@ const missions = [
 ]
 
 // Smooth easing curve
-const smoothEase = [0.16, 1, 0.3, 1]
+const smoothEase = [0.16, 1, 0.3, 1] as const
 
 function MissionCard({
   mission,
@@ -66,7 +66,7 @@ function MissionCard({
   return (
     <div
       ref={ref}
-      className="relative min-h-screen flex items-center py-24"
+      className="relative flex items-center py-16 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">

@@ -52,8 +52,8 @@ export function LandingHero() {
 
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"])
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2])
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
-  const textY = useTransform(scrollYProgress, [0, 0.5], ["0%", "20%"])
+  const opacity = useTransform(scrollYProgress, [0, 0.4], [1, 0])
+  const textY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-30%"])
 
   return (
     <section ref={containerRef} className="relative h-[200vh]">
@@ -182,12 +182,12 @@ export function LandingHero() {
         </motion.div>
 
         {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
-        >
+        <motion.div style={{ opacity }} className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2, duration: 1 }}
+          >
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ 
@@ -208,15 +208,17 @@ export function LandingHero() {
               />
             </div>
           </motion.div>
+          </motion.div>
         </motion.div>
 
         {/* Corner stats HUD */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.2, delay: 1.8, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute bottom-10 right-10 hidden lg:flex flex-col gap-5 text-right"
-        >
+        <motion.div style={{ opacity }} className="absolute bottom-10 right-10 hidden lg:flex flex-col gap-5 text-right">
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.2, delay: 1.8, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col gap-5"
+          >
           {[
             { value: 98.7, suffix: "%", label: "Precision IA" },
             { value: 120, suffix: "ms", label: "Latencia" },
@@ -237,6 +239,7 @@ export function LandingHero() {
               </span>
             </motion.div>
           ))}
+          </motion.div>
         </motion.div>
       </div>
     </section>
